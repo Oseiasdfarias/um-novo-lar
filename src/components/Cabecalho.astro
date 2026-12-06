@@ -10,7 +10,7 @@ const links = [
 ---
 <header class="topo" data-topo>
   <div class="wrap linha">
-    <a href="#inicio" class="marca" aria-label="Um novo lar, início"><Logo variante="horizontal" /></a>
+    <a href="#inicio" class="marca" aria-label="Um novo lar, início"><Logo variante="horizontal" compacto /></a>
     <nav aria-label="Seções">
       {links.map((l) => <a href={l.href}>{l.texto}</a>)}
     </nav>
@@ -18,21 +18,31 @@ const links = [
   </div>
 </header>
 <style>
-  .topo{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topo{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--vinho) 96%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--vinho-escuro);color:var(--linho)}
+  .marca :global(.logo){color:var(--linho)}
+  /* traço mais encorpado para ler bem sobre o vinho */
+  .marca :global(polyline){stroke-width:7}
+  .marca :global(path){stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+  .marca :global(circle){r:10px;fill:#F0A060}
   .linha{display:flex;align-items:center;gap:24px;min-height:72px}
-  .marca{width:178px;flex:none}
-  nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+  .marca{width:clamp(168px,17vw,220px);flex:none;display:flex;align-items:center}
+  .marca :global(.logo){width:100%}
+  nav{display:flex;gap:clamp(16px,1.8vw,26px);margin-left:auto;white-space:nowrap}
   .topo{transition:box-shadow .4s,background .4s}
-  .topo.rolou{box-shadow:0 10px 30px -22px rgba(43,42,40,.45);background:color-mix(in srgb,var(--bg) 97%,transparent)}
+  .topo.rolou{box-shadow:0 10px 30px -18px rgba(94,18,48,.7);background:var(--vinho)}
   .linha{transition:min-height .4s}
   .topo.rolou .linha{min-height:62px}
-  nav a{position:relative;text-decoration:none;font-size:15px;color:var(--ink2);padding:10px 0;transition:color .3s}
-  /* sublinhado vinho que cresce do centro */
-  nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--wine);transform:scaleX(0);transition:transform .4s var(--ease)}
-  nav a:hover{color:var(--wine)}
+  nav a{position:relative;text-decoration:none;font-size:16px;font-weight:500;letter-spacing:.01em;color:var(--linho);padding:10px 0;transition:color .3s}
+  /* sublinhado claro que cresce do centro */
+  nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--linho);transform:scaleX(0);transition:transform .4s var(--ease)}
+  nav a:hover{color:#fff}
+  .linha :global(.btn.primary){background:var(--linho);color:var(--vinho);box-shadow:none}
+  .linha :global(.btn.primary:hover){background:#fff}
   nav a:hover::after{transform:scaleX(1)}
-  @media(max-width:860px){nav{display:none}.linha :global(.btn){display:none}}
-  @media(max-width:420px){.marca{width:150px}.linha :global(.btn){padding:10px 14px}}
+  /* sem espaço para os quatro links numa linha: fica logo + WhatsApp; no celular, só o logo */
+  @media(max-width:980px){nav{display:none}.linha{justify-content:space-between}}
+  @media(max-width:860px){.linha :global(.btn){display:none}}
+  @media(max-width:420px){.linha{min-height:64px}}
 </style>
 <script>
   const topo = document.querySelector('[data-topo]');
