@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+const links = [
+  { href: '#servicos', texto: 'Serviços' },
+  { href: '#manutencao', texto: 'Manutenção' },
+  { href: '#como-funciona', texto: 'Como funciona' },
+  { href: '#perguntas', texto: 'Perguntas' },
+];
+---
+<header class="topo">
+  <div class="wrap linha">
+    <a href="#inicio" class="marca" aria-label="Um novo lar, início"><Logo variante="horizontal" /></a>
+    <nav aria-label="Seções">
+      {links.map((l) => <a href={l.href}>{l.texto}</a>)}
+    </nav>
+    <BotaoWhatsApp texto="WhatsApp" />
+  </div>
+</header>
+<style>
+  .topo{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .linha{display:flex;align-items:center;gap:24px;min-height:72px}
+  .marca{width:178px;flex:none}
+  nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+  nav a{text-decoration:none;font-size:15px;color:var(--ink2);padding:10px 0}
+  nav a:hover{color:var(--ink)}
+  @media(max-width:860px){nav{display:none}.linha :global(.btn){display:none}}
+  @media(max-width:420px){.marca{width:150px}.linha :global(.btn){padding:10px 14px}}
+</style>

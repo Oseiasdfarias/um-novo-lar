@@ -1,0 +1,18 @@
+{
+  "name": "um-novo-lar-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da Um novo lar — personal organizer em São Paulo",
+  "scripts": {
+    "marca": "node scripts/sincronizar-marca.mjs",
+    "predev": "npm run marca",
+    "dev": "astro dev",
+    "prebuild": "npm run marca",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  }
+}

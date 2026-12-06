@@ -1,0 +1,400 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import CasaEmCorte from '../components/CasaEmCorte.astro';
+import Icone from '../components/Icone.astro';
+import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
+import { comodos, incluiComodos, manutencao } from '../data/servicos';
+import { passos, casaPronta, naoFazemos, perguntas } from '../data/conteudo';
+import { contato, linkWhatsApp } from '../data/config';
+
+const diferenciais = [
+  { icone: 'etiqueta', titulo: 'Orçamento fechado antes de começar', texto: 'Depois do pré-diagnóstico você recebe escopo e valor por escrito. Nada é cobrado a mais sem o seu aceite.' },
+  { icone: 'guia', titulo: 'Um guia escrito da sua casa', texto: 'O Guia de Rotina do Lar mostra onde cada coisa passou a morar e como manter tudo em 5 minutos por dia.' },
+  { icone: 'calendario', titulo: 'Retorno com data marcada', texto: 'O check-in entre 20 e 30 dias é agendado no dia da organização, não fica para "combinar depois".' },
+] as const;
+
+
+// Exemplo já marcado no pedido, para a seção abrir preenchida.
+const inicial = ['quarto', 'cozinha'];
+---
+<Base>
+  <Cabecalho />
+  <main id="inicio">
+    <!-- abertura -->
+    <section class="abertura">
+      <div class="wrap topo-abertura">
+        <div>
+          <p class="selo">Personal organizer em São Paulo</p>
+          <h1>Sua casa organizada do jeito que você vive.</h1>
+        </div>
+        <div class="chamada">
+          <p class="lead">Organizamos quartos, closets, cozinhas e outros cômodos a partir da sua rotina real, para a ordem durar no dia a dia. Orçamento fechado antes de começar, guia escrito da sua casa e retorno com data marcada.</p>
+          <div class="acoes">
+            <BotaoWhatsApp />
+            <a class="btn ghost" href="#como-funciona">Como funciona</a>
+          </div>
+        </div>
+      </div>
+      <div class="ilustra">
+        <CasaEmCorte />
+      </div>
+    </section>
+
+    <!-- diferenciais -->
+    <section class="band" aria-label="Por que a Um novo lar">
+      <div class="wrap dif">
+        {diferenciais.map((d) => (
+          <article>
+            <Icone nome={d.icone} tamanho={40} />
+            <h3>{d.titulo}</h3>
+            <p>{d.texto}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- serviço principal + pedido de pré-diagnóstico -->
+    <section id="servicos" class="band alt" aria-labelledby="t-serv">
+      <div class="wrap">
+        <div class="serv-topo">
+          <div class="intro">
+            <p class="tipo"><Icone nome="armario" tamanho={28} /> Espaço em Harmonia</p>
+            <h2 id="t-serv">Organização por cômodo, do jeito que você usa a casa</h2>
+            <p class="lead">Para quem quer leveza e tempo em casa. Você escolhe um ou mais cômodos e a dupla organiza tudo em um atendimento, com você presente nas decisões.</p>
+          </div>
+          <div class="inclui">
+            <h3>Em todo cômodo</h3>
+            <ul>{incluiComodos.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        </div>
+
+        <div id="pedido" class="sim" data-sim data-numero={contato.whatsapp}>
+          <fieldset>
+            <legend>Quais cômodos você quer organizar?</legend>
+            <div class="opcoes">
+              {comodos.map((c) => (
+                <label class="opcao" for={`sim-${c.id}`}>
+                  <input type="checkbox" id={`sim-${c.id}`} value={c.id} data-nome={c.nome} checked={inicial.includes(c.id)} />
+                  <span class="texto"><strong>{c.nome}</strong><span>{c.detalhe}</span></span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <aside class="resumo" aria-live="polite">
+            <h3>Seu pré-diagnóstico</h3>
+            <p class="escolhidos" data-lista>{comodos.filter((c) => inicial.includes(c.id)).map((c) => c.nome).join(', ')}</p>
+            <ul class="seq">
+              <li>Envie a lista pelo WhatsApp com o seu bairro.</li>
+              <li>Mande um vídeo curto de cada cômodo como está hoje.</li>
+              <li>Em até um dia útil você recebe o escopo e o orçamento fechado.</li>
+            </ul>
+            <a class="btn primary" data-zap href={linkWhatsApp()} {...(contato.whatsapp ? { target: '_blank', rel: 'noopener' } : {})}>
+              <Icone nome="conversa" tamanho={22} /> Enviar pelo WhatsApp
+            </a>
+            <p class="small">Gratuito e sem compromisso. Nada é cobrado antes do seu aceite.</p>
+          </aside>
+        </div>
+
+        <div class="adicional">
+          <Icone nome="cabide" tamanho={36} />
+          <p><strong>Organizadores e cabides, só se fizerem sentido.</strong> Enviamos uma lista com modelo, quantidade e valor estimado de cada item para você aprovar. Você compra e recebe em casa; se preferir, compramos online por você, com entrega no seu endereço.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- manutenção -->
+    <section id="manutencao" class="band" aria-labelledby="t-manut">
+      <div class="wrap duas">
+        <div class="intro">
+          <p class="tipo"><Icone nome="ciclo" tamanho={28} /> Rotina Sustentável</p>
+          <h2 id="t-manut">Para a ordem continuar depois</h2>
+          <p class="lead">Revisões presenciais para reajustar o que a rotina mudou: roupas da estação, compras novas, um armário que voltou a encher.</p>
+        </div>
+        <ul class="planos">
+          {manutencao.map((m) => (
+            <li><strong>{m.nome}</strong><span>{m.detalhe}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- como funciona -->
+    <section id="como-funciona" class="band alt" aria-labelledby="t-como">
+      <div class="wrap duas como">
+        <div class="intro fixo">
+          <h2 id="t-como">Como funciona</h2>
+          <p class="lead">Do primeiro contato ao retorno, cada etapa é combinada por escrito.</p>
+          <p class="small">Pagamento: 30% de sinal no Pix para reservar a data e o restante no dia. Desistência em até 7 dias com devolução integral.</p>
+        </div>
+        <ol class="passos">
+          {passos.map((p) => (
+            <li>
+              <span class="disco"><Icone nome={p.icone} tamanho={28} /></span>
+              <div><h3>{p.titulo}</h3><p>{p.texto}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- casa pronta + o que não fazemos -->
+    <section class="band" aria-labelledby="t-pronta">
+      <div class="wrap duas">
+        <div>
+          <div class="intro">
+            <h2 id="t-pronta">Antes de chegarmos</h2>
+            <p class="lead">Organizamos o que já está na casa. Marque o que está pronto; confirmamos a lista com você na véspera.</p>
+          </div>
+          <div class="checklist" data-checklist>
+            {casaPronta.map((c) => (
+              <label for={c.id}>
+                <input type="checkbox" id={c.id} />
+                <span>{c.texto}</span>
+              </label>
+            ))}
+            <p class="contagem small" aria-live="polite"><span data-feitos>0</span> de {casaPronta.length} itens prontos</p>
+          </div>
+        </div>
+        <div class="nao">
+          <h3>O que não fazemos</h3>
+          <ul>
+            {naoFazemos.map((n) => <li><strong>{n.titulo}.</strong> {n.texto}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- guia -->
+    <section class="band alt" aria-labelledby="t-guia">
+      <div class="wrap duas guia">
+        <div class="intro">
+          <h2 id="t-guia">O Guia de Rotina do Lar</h2>
+          <p class="lead">Em até 48 horas depois do atendimento você recebe um guia de duas páginas feito para a sua casa.</p>
+          <ul class="lista-guia">
+            <li><strong>Mapa da casa em ordem:</strong> onde ficou cada categoria, armário por armário.</li>
+            <li><strong>Por que organizamos assim:</strong> a lógica que facilita a sua rotina.</li>
+            <li><strong>Ritual de manutenção:</strong> 5 minutos por dia e 30 minutos por mês.</li>
+            <li><strong>Data do check-in</strong>, já marcada.</li>
+          </ul>
+        </div>
+        <figure class="folha" aria-label="Exemplo de página do Guia de Rotina do Lar">
+          <div class="folha-topo"><span>Mapa da casa em ordem</span><span class="small">página 1 de 2</span></div>
+          <dl>
+            <div><dt>Cozinha · armário acima da pia</dt><dd>Copos e xícaras do dia a dia na prateleira de baixo; taças em cima</dd></div>
+            <div><dt>Cozinha · 1ª gaveta</dt><dd>Talheres e utensílios de uso diário</dd></div>
+            <div><dt>Quarto · guarda-roupa, porta 1</dt><dd>Roupas de trabalho penduradas por tipo e cor</dd></div>
+            <div><dt>Quarto · maleiro</dt><dd>Roupas de cama extras e itens da outra estação</dd></div>
+          </dl>
+          <figcaption class="small">Exemplo ilustrativo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- perguntas -->
+    <section id="perguntas" class="band" aria-labelledby="t-perg">
+      <div class="wrap faq">
+        <h2 id="t-perg">Perguntas frequentes</h2>
+        <div>
+          {perguntas.map((q) => (
+            <details>
+              <summary>{q.p}</summary>
+              <p>{q.r}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- contato -->
+    <section id="contato" class="band final" aria-labelledby="t-cont">
+      <div class="wrap final-grade">
+        <div>
+          <h2 id="t-cont">Comece pelo pré-diagnóstico</h2>
+          <p>Mande quais cômodos, o seu bairro e um vídeo curto de cada um como está hoje. Respondemos em até um dia útil com o escopo e o preço fechado. É gratuito e sem compromisso.</p>
+        </div>
+        <div class="final-acao">
+          <BotaoWhatsApp texto="Falar no WhatsApp" />
+          {!contato.whatsapp && import.meta.env.DEV && <p class="small aviso">O número do WhatsApp ainda não foi configurado (site/src/data/config.ts).</p>}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Rodape />
+
+  <!-- barra fixa no celular -->
+  <div class="barra-zap"><BotaoWhatsApp texto="Pré-diagnóstico grátis" /></div>
+</Base>
+
+<script>
+  {
+    // Pedido de pré-diagnóstico: cômodos escolhidos viram a mensagem do WhatsApp
+    const sim = document.querySelector<HTMLElement>('[data-sim]');
+    if (sim) {
+      const opcoes = [...sim.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+      const numero = sim.dataset.numero || '';
+      const lista = sim.querySelector<HTMLElement>('[data-lista]');
+      const zap = sim.querySelector<HTMLAnchorElement>('[data-zap]');
+      const atualiza = () => {
+        const nomes = opcoes.filter((o) => o.checked).map((o) => o.dataset.nome).join(', ');
+        if (lista) { lista.textContent = nomes || 'Escolha um ou mais cômodos'; lista.classList.toggle('vazio', !nomes); }
+        if (zap && numero) {
+          const texto = `Olá! Vim pelo site da Um novo lar e queria um pré-diagnóstico. Cômodos: ${nomes || '__'} | Bairro: __ | Melhor período: __`;
+          zap.href = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+        }
+      };
+      opcoes.forEach((o) => o.addEventListener('change', atualiza));
+      document.querySelectorAll<HTMLAnchorElement>('[data-escolher]').forEach((a) =>
+        a.addEventListener('click', () => {
+          const o = opcoes.find((x) => x.value === a.dataset.escolher);
+          if (o && !o.checked) { o.checked = true; atualiza(); }
+        }));
+      atualiza();
+    }
+
+    // Lista "antes de chegarmos", guardada no navegador
+    const caixa = document.querySelector<HTMLElement>('[data-checklist]');
+    if (caixa) {
+      const itens = [...caixa.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+      const feitos = caixa.querySelector('[data-feitos]');
+      const CHAVE = 'unl-casa-pronta';
+      let salvo: string[] = [];
+      try { salvo = JSON.parse(localStorage.getItem(CHAVE) || '[]'); } catch { salvo = []; }
+      itens.forEach((i) => { i.checked = salvo.includes(i.id); });
+      const atualiza = () => {
+        const marcados = itens.filter((i) => i.checked).map((i) => i.id);
+        if (feitos) feitos.textContent = String(marcados.length);
+        caixa.classList.toggle('completa', marcados.length === itens.length);
+        try { localStorage.setItem(CHAVE, JSON.stringify(marcados)); } catch { /* sem armazenamento */ }
+      };
+      itens.forEach((i) => i.addEventListener('change', atualiza));
+      atualiza();
+    }
+  }
+</script>
+
+<style>
+  .abertura{padding-top:clamp(36px,6vw,72px)}
+  .topo-abertura{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+  .selo{font-size:15px;color:var(--sage-ink);font-weight:500;margin-bottom:14px}
+  .chamada{display:grid;gap:22px;padding-bottom:6px}
+  .acoes{display:flex;flex-wrap:wrap;gap:12px}
+  .ilustra{max-width:1320px;margin:clamp(24px,4vw,40px) auto 0;padding-inline:max(2vw,8px);position:relative}
+    @media(max-width:820px){.topo-abertura{grid-template-columns:minmax(0,1fr)}}
+  
+  .dif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+  .dif article{display:grid;gap:12px;align-content:start}
+  .dif p{color:var(--ink2)}
+  @media(max-width:760px){.dif{grid-template-columns:minmax(0,1fr)}}
+
+  .tipo{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--sage-ink)}
+  .serv-topo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+  .serv-topo .intro{margin-bottom:0}
+  .inclui h3{font-size:20px;margin-bottom:10px}
+  .inclui ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink2)}
+  .inclui li::marker{color:var(--terra)}
+  @media(max-width:860px){.serv-topo{grid-template-columns:minmax(0,1fr)}}
+
+  .sim{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+  .sim fieldset{border:0;margin:0;padding:0}
+  .sim legend{font:600 20px/1.2 var(--serif);margin-bottom:12px;padding:0}
+  .opcoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .opcao{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+  .opcao:hover{border-color:var(--sage)}
+  .opcao:has(input:checked){border-color:var(--salvia);box-shadow:inset 0 0 0 1px var(--salvia)}
+  .opcao:has(input:focus-visible){outline:2px solid var(--terra);outline-offset:2px}
+  .texto{display:grid;gap:2px}
+  .texto strong{font-weight:600}
+  .texto span{font-size:14px;color:var(--ink2)}
+  .valor{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sim input,.checklist input{appearance:none;width:22px;height:22px;flex:none;margin:1px 0 0;border:1.5px solid var(--sage);border-radius:4px;display:grid;place-items:center;cursor:pointer;background:var(--card)}
+  .sim input:checked,.checklist input:checked{background:var(--salvia);border-color:var(--salvia)}
+  .sim input:checked::after,.checklist input:checked::after{content:"";width:6px;height:11px;border:solid var(--linho);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+  .sim input:focus-visible{outline:none}
+  .resumo{position:sticky;top:96px;background:var(--grafite);color:var(--linho);border-radius:var(--r);padding:26px 24px;display:grid;gap:14px;margin-top:36px}
+  .resumo h3{color:var(--linho)}
+  .resumo .small{color:color-mix(in srgb,var(--linho) 72%,transparent)}
+  .escolhidos{font:600 24px/1.2 var(--serif);color:var(--linho)}
+  .escolhidos.vazio{font:400 16px/1.4 var(--sans);color:color-mix(in srgb,var(--linho) 60%,transparent)}
+  .seq{margin:0;padding:14px 0 0 18px;border-top:1px solid color-mix(in srgb,var(--linho) 18%,transparent);display:grid;gap:8px;font-size:15px;color:color-mix(in srgb,var(--linho) 85%,transparent)}
+  .seq li::marker{color:#E3B79F}
+  .resumo .btn.primary{background:var(--linho);color:var(--grafite);justify-content:center}
+  .resumo .btn.primary:hover{background:#fff}
+  @media(max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}.resumo{position:static;margin-top:0}}
+  @media(max-width:560px){.opcoes{grid-template-columns:minmax(0,1fr)}}
+
+  .adicional{display:flex;gap:16px;align-items:flex-start;margin-top:20px;padding:18px 22px;border-radius:var(--r);border:1px dashed var(--line)}
+  .adicional p{color:var(--ink2);max-width:90ch}
+  .adicional strong{color:var(--ink);font-weight:600}
+
+  .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+  .duas > .intro{margin-bottom:0}
+  @media(max-width:820px){.duas{grid-template-columns:minmax(0,1fr)}}
+
+  .planos{list-style:none;margin:0;padding:0;align-self:center;border-top:1px solid var(--line)}
+  .planos li{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .planos strong{font:600 22px/1.2 var(--serif)}
+  .planos span{color:var(--ink2)}
+
+  .como{align-items:start}
+  .fixo{position:sticky;top:110px}
+  .passos{list-style:none;margin:0;padding:0;display:grid}
+  .passos li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:0 0 28px;position:relative}
+  .passos li:not(:last-child)::before{content:"";position:absolute;left:27px;top:56px;bottom:0;border-left:1px solid var(--line)}
+  .disco{width:56px;height:56px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+  .passos h3{margin:4px 0 6px;font-size:22px}
+  .passos p{color:var(--ink2)}
+  @media(max-width:820px){.fixo{position:static}}
+
+  .checklist{display:grid;border:1px solid var(--line);border-radius:var(--r);padding:8px 18px;background:var(--card)}
+  .checklist label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+  .checklist input:checked + span{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--terra)}
+  .contagem{padding:12px 0 6px}
+  .checklist.completa .contagem{color:var(--sage-ink);font-weight:600}
+  .nao{align-self:start;background:var(--bg2);border-radius:var(--r);padding:clamp(22px,3vw,32px);margin-top:clamp(0px,9vw,132px)}
+  .nao h3{margin-bottom:14px}
+  .nao ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;color:var(--ink2)}
+  .nao strong{color:var(--ink);font-weight:600}
+  @media(max-width:820px){.nao{margin-top:0}}
+
+  .guia{align-items:center}
+  .lista-guia{margin:6px 0 0;padding-left:18px;display:grid;gap:8px;color:var(--ink2)}
+  .lista-guia li::marker{color:var(--terra)}
+  .lista-guia strong{color:var(--ink);font-weight:600}
+  .folha{margin:0;background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px 28px 18px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(43,42,40,.35);transform:rotate(-1.2deg)}
+  .folha-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px;font:600 24px/1.1 var(--serif)}
+  .folha dl{margin:0}
+  .folha dl div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .folha dt{font-weight:600}
+  .folha dd{margin:0;color:var(--ink2)}
+  .folha figcaption{margin-top:12px;text-align:right}
+  @media(max-width:520px){.folha dl div{grid-template-columns:minmax(0,1fr);gap:2px}.folha{transform:none}}
+
+  .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px)}
+  details{border-bottom:1px solid var(--line)}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font:600 21px/1.25 var(--serif);position:relative;min-height:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:6px;top:24px;width:10px;height:10px;border-right:1.5px solid var(--sage);border-bottom:1.5px solid var(--sage);transform:rotate(45deg);transition:transform .2s}
+  details[open] summary::after{transform:rotate(-135deg);top:28px}
+  details p{padding:0 0 20px;color:var(--ink2);max-width:70ch}
+  @media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+  .final{background:var(--salvia);color:var(--linho)}
+  .final-grade{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+  .final h2{color:var(--linho);margin-bottom:12px}
+  .final p{color:color-mix(in srgb,var(--linho) 88%,transparent);max-width:60ch}
+  .final-acao{display:grid;gap:12px;justify-items:start}
+  .final :global(.btn.primary){background:var(--linho);color:var(--grafite)}
+  .final :global(.btn.primary:hover){background:#fff}
+  .final .aviso{color:color-mix(in srgb,var(--linho) 80%,transparent)}
+  @media(max-width:820px){.final-grade{grid-template-columns:minmax(0,1fr)}}
+
+  .barra-zap{display:none}
+  @media(max-width:860px){
+    .barra-zap{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+    .barra-zap :global(.btn){width:100%;justify-content:center}
+    :global(body){padding-bottom:76px}
+  }
+</style>

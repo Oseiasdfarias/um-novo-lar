@@ -1,0 +1,44 @@
+---
+import Logo from './Logo.astro';
+import { contato } from '../data/config';
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="wrap grade">
+    <div class="sobre">
+      <div class="logo-r"><Logo variante="completo" /></div>
+      <p class="small">Personal organizer em São Paulo. Organização de cômodos conforme a sua rotina. Não realizamos limpeza.</p>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <ul>
+        <li>WhatsApp: {contato.whatsappExibicao || <span class="falta">número a definir</span>}</li>
+        <li>Instagram: {contato.instagram ? <a href={`https://instagram.com/${contato.instagram}`}>@{contato.instagram}</a> : <span class="falta">a definir</span>}</li>
+        {contato.email && <li>E-mail: <a href={`mailto:${contato.email}`}>{contato.email}</a></li>}
+        <li>São Paulo, SP · atendimento presencial</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Serviços</h3>
+      <ul>
+        <li><a href="#servicos">Espaço em Harmonia</a></li>
+        <li><a href="#manutencao">Rotina Sustentável</a></li>
+        <li><a href="#pedido">Pedir pré-diagnóstico</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap base small">© {ano} Um novo lar · organização, acolhimento e rotina</div>
+</footer>
+<style>
+  .rodape{border-top:1px solid var(--line);padding-top:56px}
+  .grade{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+  .logo-r{width:220px;margin-bottom:16px}
+  h3{font-size:20px;margin-bottom:12px}
+  ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+  ul a{text-decoration:none}
+  ul a:hover{text-decoration:underline}
+  .falta{font-style:italic}
+  .base{border-top:1px solid var(--line);margin-top:48px;padding-block:20px}
+  @media(max-width:760px){.grade{grid-template-columns:minmax(0,1fr)}}
+</style>

@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { contato } from '../data/config';
+import fonteTitulo from '../assets/fonts/CormorantGaramond-Medium.woff2?url';
+import fonteTexto from '../assets/fonts/DMSans-Regular.woff2?url';
+
+// Endereço base do site (no GitHub Pages ele fica numa subpasta).
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+interface Props { titulo?: string; descricao?: string }
+const {
+  titulo = 'Um novo lar | Personal Organizer em São Paulo',
+  descricao = 'Personal organizer em São Paulo. Organização de cômodos conforme a sua rotina, com escopo e preço claros antes da visita, Guia de Rotina do Lar e check-in com data marcada.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL(`${base}og.png`, Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: 'Um novo lar',
+  description: descricao,
+  url: Astro.site?.toString(),
+  areaServed: { '@type': 'City', name: 'São Paulo' },
+  slogan: 'organização, acolhimento e rotina',
+  ...(contato.whatsappExibicao ? { telephone: contato.whatsappExibicao } : {}),
+};
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descricao} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descricao} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>
+<body>
+  <slot />
+</body>
+</html>

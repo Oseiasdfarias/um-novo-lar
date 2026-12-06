@@ -1,0 +1,12 @@
+---
+import Icone from './Icone.astro';
+import { linkWhatsApp, contato } from '../data/config';
+interface Props { texto?: string; variante?: 'primary' | 'ghost'; mensagem?: string }
+const { texto = 'Pré-diagnóstico grátis no WhatsApp', variante = 'primary', mensagem } = Astro.props;
+const href = linkWhatsApp(mensagem);
+const externo = Boolean(contato.whatsapp);
+---
+<a class={`btn ${variante}`} href={href} {...(externo ? { target: '_blank', rel: 'noopener' } : {})}>
+  <Icone nome="conversa" tamanho={22} />
+  {texto}
+</a>

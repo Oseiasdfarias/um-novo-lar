@@ -1,0 +1,14 @@
+---
+// Logotipo desenhado (marca/svg), em currentColor para seguir o tema; o ponto do telhado fica Terracota.
+import horizontal from '../assets/marca/logo-horizontal.svg?raw';
+import completo from '../assets/marca/logo-completo.svg?raw';
+import monograma from '../assets/marca/monograma.svg?raw';
+interface Props { variante?: 'horizontal' | 'completo' | 'monograma'; class?: string }
+const { variante = 'horizontal', class: classe = '' } = Astro.props;
+const svg = { horizontal, completo, monograma }[variante];
+---
+<span class={`logo logo-${variante} ${classe}`} set:html={svg} />
+<style>
+  .logo{display:inline-block;color:var(--ink);line-height:0}
+  .logo :global(svg){width:100%;height:auto;display:block}
+</style>

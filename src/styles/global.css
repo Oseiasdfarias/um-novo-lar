@@ -1,0 +1,61 @@
+/* VOICE  calmo e editorial, como uma revista de casa intimista: pouco tom, muito respiro, detalhe fino
+   IDEA   o corte de arquitetura de uma casa (a "casa em corte"), com o telhado do logotipo por cima
+   PICTURE a casa em corte organizada: closet, cozinha e estante sob o telhado, com a luz Terracota acesa
+   COLOUR fundo Branco Linho, tinta Grafite, Areia em faixas, Sálvia de apoio, Terracota só no acento
+   TYPE   Cormorant Garamond (títulos) + DM Sans (texto e interface)
+   LAYOUT título e chamada no alto à esquerda, a casa em corte de ponta a ponta logo abaixo; no celular, empilha */
+
+@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/CormorantGaramond-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/CormorantGaramond-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/CormorantGaramond-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('../assets/fonts/DMSans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('../assets/fonts/DMSans-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('../assets/fonts/DMSans-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --linho:#FAF8F5;--areia:#EFEAE2;--grafite:#2B2A28;--salvia:#6E7F73;--terracota:#C68B6B;
+  --bg:#FAF8F5;
+  --bg2:#EFEAE2;
+  --ink:#2B2A28;
+  --ink2:#5D5A55;
+  --line:#D9D2C6;
+  --sage:#6E7F73;
+  --sage-ink:#56655A;
+  --terra:#C68B6B;
+  --card:#FFFFFF;
+  --btn-ink:#FAF8F5;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:6px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4.2vw,46px)}
+h3{font-size:24px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.band.alt{background:var(--bg2)}
+.lead{font-size:18px;color:var(--ink2);max-width:62ch}
+.intro{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,44px);max-width:720px}
+.ico{width:var(--s,32px);height:var(--s,32px);flex:none;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:var(--r);font:500 16px/1.2 var(--sans);text-decoration:none;border:1px solid transparent;transition:background .2s,border-color .2s}
+.btn.primary{background:var(--salvia);color:var(--btn-ink)}
+.btn.primary:hover{background:#5d6d62}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--sage)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.btn .ico{--s:22px;color:currentColor}
+.preco{font-family:var(--serif);font-weight:600;font-size:30px;white-space:nowrap;color:var(--ink)}
+.small{font-size:14px;color:var(--ink2)}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+.lista-preco{list-style:none;margin:0;padding:0}
+.lista-preco li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.lista-preco li span:last-child{white-space:nowrap;font-weight:500}

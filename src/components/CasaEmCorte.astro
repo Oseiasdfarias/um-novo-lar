@@ -1,0 +1,165 @@
+---
+// Vista de uma parede organizada, em traço de projeto de interiores:
+// armário embutido aberto, luminária pendente com a luz Terracota da marca e estante em nichos.
+// Traço fino que não engrossa nem afina com o tamanho da tela (vector-effect).
+
+// Roupas penduradas, da mais longa para a mais curta, em tons próximos.
+const tonsRoupa = ['var(--g1)', 'var(--g1)', 'var(--g4)', 'var(--g2)', 'var(--g2)', 'var(--g3)', 'var(--g3)', 'var(--g2)'];
+const roupas = [212, 204, 186, 168, 150, 138, 126, 118].map((L, i) => ({ x: 112 + i * 26, L, c: tonsRoupa[i] }));
+const ombro = (x: number, y: number, w: number, L: number) =>
+  `M${x} ${y + 7} Q${x} ${y} ${x + 6} ${y} H${x + w - 6} Q${x + w} ${y} ${x + w} ${y + 7} V${y + L} H${x} Z`;
+
+// Pilhas dobradas na prateleira de cima do armário.
+const pilhas = [350, 424, 498].map((x, i) => ({ x, n: 4 - (i % 2), c: ['var(--g2)', 'var(--g1)', 'var(--g3)'][i] }));
+// Toalhas enroladas.
+const rolos = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ cx: 352 + i * 26, c: i % 2 ? 'var(--g2)' : 'var(--paper)' }));
+
+// Estante: 2 colunas x 4 nichos.
+const ex = 810, ey = 120, ew = 300, nh = 80, cw = ew / 2;
+const livros = (x: number, base: number, hs: number[], cs: string[]) =>
+  hs.map((h, j) => ({ x: x + j * 12, y: base - h, h, c: cs[j % cs.length] }));
+const corLivro = ['var(--g1)', 'var(--g2)', 'var(--g4)', 'var(--g3)', 'var(--paper)'];
+---
+<svg class="casa" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax meet" role="img"
+  aria-label="Desenho de uma parede organizada: armário aberto com roupas por comprimento, pilhas dobradas e caixas etiquetadas; luminária acesa; estante com livros, caixas e cestos">
+  <defs>
+    <pattern id="hachura" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink)" stroke-width="0.7" opacity=".22" />
+    </pattern>
+    <pattern id="trama" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 2 h8 M0 6 h8" stroke="var(--ink)" stroke-width="0.6" opacity=".28" />
+      <path d="M2 0 v2 M6 2 v4 M2 6 v2" stroke="var(--ink)" stroke-width="0.6" opacity=".28" />
+    </pattern>
+    <radialGradient id="luz" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="var(--terra)" stop-opacity=".32" />
+      <stop offset="1" stop-color="var(--terra)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- piso -->
+  <rect x="0" y="440" width="1200" height="20" fill="var(--floor)" />
+  <line x1="0" y1="440" x2="1200" y2="440" class="t" />
+  <line x1="0" y1="430" x2="88" y2="430" class="f" /><line x1="572" y1="430" x2="808" y2="430" class="f" /><line x1="1112" y1="430" x2="1200" y2="430" class="f" />
+
+  <!-- ARMÁRIO EMBUTIDO -->
+  <rect x="88" y="40" width="484" height="400" fill="var(--room)" class="t" />
+  <!-- maleiro com três portas fechadas -->
+  <path d="M88 108 H572 M249 40 V108 M410 40 V108" class="t" />
+  {[168, 329, 490].map((x) => <line x1={x - 14} y1="96" x2={x + 14} y2="96" class="t" />)}
+  <!-- vão das roupas e vão das prateleiras -->
+  <rect x="96" y="112" width="228" height="314" fill="var(--inside)" />
+  <rect x="336" y="112" width="228" height="314" fill="var(--inside)" />
+  <rect x="96" y="112" width="228" height="12" fill="url(#hachura)" />
+  <rect x="336" y="112" width="228" height="12" fill="url(#hachura)" />
+  <path d="M96 112 V426 H324 V112 M336 112 V426 H564 V112" class="f" />
+  <rect x="88" y="426" width="484" height="14" fill="var(--room)" class="t" />
+
+  <!-- arara e roupas -->
+  <line x1="100" y1="134" x2="320" y2="134" class="t grossa" />
+  {roupas.map((r) => (
+    <g>
+      <path d={`M${r.x + 11} 134 v6 M${r.x + 1} 150 L${r.x + 11} 140 L${r.x + 21} 150`} class="f" fill="none" />
+      <path d={ombro(r.x, 148, 22, r.L)} fill={r.c} class="f" />
+      <line x1={r.x + 11} y1="156" x2={r.x + 11} y2={148 + r.L} stroke="#000" stroke-opacity=".08" />
+    </g>
+  ))}
+  <!-- cestos no chão do armário -->
+  {[108, 216].map((x) => (
+    <g>
+      <rect x={x} y="384" width="96" height="42" rx="3" fill="var(--wood)" class="f" />
+      <rect x={x} y="384" width="96" height="42" rx="3" fill="url(#trama)" />
+      <rect x={x + 30} y="396" width="36" height="10" rx="1.5" fill="var(--paper)" class="f" />
+    </g>
+  ))}
+
+  <!-- prateleiras -->
+  {[176, 246, 300].map((y) => <rect x="336" y={y} width="228" height="5" fill="var(--room)" class="f" />)}
+  {pilhas.map((p) => Array.from({ length: p.n }, (_, k) => (
+    <rect x={p.x} y={176 - (k + 1) * 11} width="62" height="10" rx="2.5" fill={k % 2 ? 'var(--paper)' : p.c} class="f" />
+  )))}
+  <!-- caixas etiquetadas -->
+  {[350, 456].map((x) => (
+    <g>
+      <rect x={x} y="198" width="94" height="48" rx="2" fill="var(--paper)" class="f" />
+      <rect x={x + 30} y="212" width="34" height="11" rx="1.5" fill="var(--room)" class="f" />
+      <circle cx={x + 47} cy="235" r="2.4" fill="var(--terra)" />
+    </g>
+  ))}
+  {rolos.map((r) => (
+    <g>
+      <circle cx={r.cx} cy="288" r="11.5" fill={r.c} class="f" />
+      <path d={`M${r.cx + 4} ${288} a4 4 0 1 1 -4 -4`} fill="none" class="f" />
+    </g>
+  ))}
+  <!-- gavetas -->
+  <path d="M336 347 H564 M336 388 H564" class="f" />
+  {[326, 367, 408].map((y) => <line x1="434" y1={y} x2="466" y2={y} class="t grossa" />)}
+
+  <!-- LUMINÁRIA PENDENTE: a luz acesa da marca -->
+  <line x1="690" y1="0" x2="690" y2="150" class="f" />
+  <circle class="brilho" cx="690" cy="196" r="70" fill="url(#luz)" />
+  <path d="M654 192 C654 164 670 150 690 150 C710 150 726 164 726 192 Z" fill="var(--ink)" />
+  <circle cx="690" cy="196" r="7" fill="var(--terra)" />
+
+  <!-- mesa lateral com livros e xícara -->
+  <rect x="640" y="356" width="100" height="6" fill="var(--wood)" class="f" />
+  <path d="M652 362 L646 430 M728 362 L734 430" class="t" />
+  <rect x="654" y="342" width="56" height="7" rx="1" fill="var(--g1)" class="f" />
+  <rect x="658" y="349" width="50" height="7" rx="1" fill="var(--paper)" class="f" />
+  <path d="M718 340 h14 v10 a7 7 0 0 1 -14 0 z M732 343 a4 4 0 0 1 0 7" fill="var(--paper)" class="f" />
+
+  <!-- ESTANTE EM NICHOS -->
+  <rect x={ex} y={ey} width={ew} height={440 - ey} fill="none" class="t" />
+  {[1, 2, 3].map((k) => <rect x={ex} y={ey + k * nh - 2} width={ew} height="4" fill="var(--room)" class="f" />)}
+  <line x1={ex + cw} y1={ey} x2={ex + cw} y2="440" class="t" />
+  <!-- nicho 1: livros em pé, um inclinado -->
+  {livros(ex + 18, ey + nh - 2, [58, 52, 64, 48, 60, 54], corLivro).map((b) => <rect x={b.x} y={b.y} width="10" height={b.h} rx="1" fill={b.c} class="f" />)}
+  <rect x={ex + 96} y={ey + nh - 58} width="10" height="56" rx="1" fill="var(--g4)" class="f" transform={`rotate(14 ${ex + 106} ${ey + nh - 2})`} />
+  <!-- nicho 2: vaso com galho -->
+  <path d={`M${ex + cw + 62} ${ey + nh - 2} c-8 -14 -6 -30 4 -36 h14 c10 6 12 22 4 36 z`} fill="var(--paper)" class="f" />
+  <path d={`M${ex + cw + 73} ${ey + nh - 38} c-4 -14 -14 -24 -26 -28 M${ex + cw + 73} ${ey + nh - 38} c6 -12 16 -18 28 -18 M${ex + cw + 60} ${ey + nh - 58} l-6 -4 M${ex + cw + 90} ${ey + nh - 55} l6 -5`} fill="none" class="f" />
+  <!-- nicho 3: caixa etiquetada -->
+  <rect x={ex + 22} y={ey + 2 * nh - 52} width="106" height="50" rx="2" fill="var(--wood)" class="f" />
+  <rect x={ex + 56} y={ey + 2 * nh - 38} width="38" height="11" rx="1.5" fill="var(--paper)" class="f" />
+  <!-- nicho 4: livros deitados e uma tigela -->
+  {[0, 1, 2, 3].map((k) => <rect x={ex + cw + 18 + (k % 2) * 4} y={ey + 2 * nh - 10 - k * 9} width="64" height="8" rx="1" fill={corLivro[k]} class="f" />)}
+  <path d={`M${ex + cw + 98} ${ey + 2 * nh - 18} h34 a17 12 0 0 1 -34 0 z`} fill="var(--g3)" class="f" />
+  <!-- nicho 5: livros -->
+  {livros(ex + 20, ey + 3 * nh - 2, [54, 62, 50, 58, 46, 60, 52, 56], corLivro.slice(1)).map((b) => <rect x={b.x} y={b.y} width="10" height={b.h} rx="1" fill={b.c} class="f" />)}
+  <!-- nicho 6: duas caixas -->
+  {[0, 1].map((k) => (
+    <g>
+      <rect x={ex + cw + 14 + k * 66} y={ey + 3 * nh - 46} width="58" height="44" rx="2" fill="var(--paper)" class="f" />
+      <rect x={ex + cw + 29 + k * 66} y={ey + 3 * nh - 34} width="28" height="9" rx="1.5" fill="var(--room)" class="f" />
+    </g>
+  ))}
+  <!-- nichos 7 e 8: cestos -->
+  {[ex + 14, ex + cw + 14].map((x) => (
+    <g>
+      <rect x={x} y={ey + 4 * nh - 50} width={cw - 28} height="48" rx="3" fill="var(--wood)" class="f" />
+      <rect x={x} y={ey + 4 * nh - 50} width={cw - 28} height="48" rx="3" fill="url(#trama)" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .casa{
+    --room:#F4EFE8;
+    --inside:#EAE3D8;
+    --paper:#FBF9F5;
+    --floor:#EFEAE2;
+    --wood:#DCCBB3;
+    --g1:#8A998E;
+    --g2:#DDD4C6;
+    --g3:#E4C3AE;
+    --g4:#ABA498;
+    display:block;width:100%;height:auto;
+  }
+  .casa *{vector-effect:non-scaling-stroke}
+  .t{stroke:var(--ink);stroke-width:1.4;fill-opacity:1}
+  .f{stroke:var(--ink);stroke-width:1}
+  .grossa{stroke-width:2;stroke-linecap:round}
+  line,path:not([fill]){fill:none}
+  .brilho{transform-origin:690px 196px;animation:respira 6s ease-in-out infinite}
+  @keyframes respira{0%,100%{opacity:.7;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+</style>
