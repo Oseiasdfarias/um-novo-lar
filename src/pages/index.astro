@@ -203,17 +203,18 @@ const inicial = ['quarto', 'cozinha'];
   </main>
   <Rodape />
 
-  <!-- voltar ao topo, com anel que mostra quanto da página já foi lido -->
-  <a class="ao-topo" href="#inicio" aria-label="Voltar ao topo" data-ao-topo>
-    <svg viewBox="0 0 52 52" aria-hidden="true">
-      <circle class="trilha" cx="26" cy="26" r="24" />
-      <circle class="progresso" cx="26" cy="26" r="24" pathLength="1" />
-      <path class="seta" d="M18 28 L26 20 L34 28 M26 20 V34" />
-    </svg>
-  </a>
-
-  <!-- barra fixa no celular -->
-  <div class="barra-zap"><BotaoWhatsApp texto="Pré-diagnóstico grátis" /></div>
+  <!-- botões flutuantes: no celular, WhatsApp e voltar ao topo lado a lado, centralizados juntos -->
+  <div class="flutuantes">
+    <div class="barra-zap"><BotaoWhatsApp texto="Pré-diagnóstico grátis" /></div>
+    <!-- voltar ao topo, com anel que mostra quanto da página já foi lido -->
+    <a class="ao-topo" href="#inicio" aria-label="Voltar ao topo" data-ao-topo>
+      <svg viewBox="0 0 52 52" aria-hidden="true">
+        <circle class="trilha" cx="26" cy="26" r="24" />
+        <circle class="progresso" cx="26" cy="26" r="24" pathLength="1" />
+        <path class="seta" d="M18 28 L26 20 L34 28 M26 20 V34" />
+      </svg>
+    </a>
+  </div>
 </Base>
 
 <script>
@@ -571,7 +572,8 @@ const inicial = ['quarto', 'cozinha'];
   .final :global(.btn.primary:hover){background:#fff}
   @media(max-width:820px){.final-grade{grid-template-columns:minmax(0,1fr)}}
 
-  .ao-topo{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:21;width:52px;height:52px;border-radius:50%;background:var(--vinho);color:var(--linho);box-shadow:0 14px 30px -14px rgba(125,25,62,.8);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 16px;scale:.9;transition:opacity .4s var(--ease),translate .5s var(--ease),scale .5s var(--ease),visibility 0s .5s,background .3s}
+  .flutuantes{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:21;display:flex;align-items:center}
+  .ao-topo{position:relative;flex:none;width:52px;height:52px;border-radius:50%;background:var(--vinho);color:var(--linho);box-shadow:0 14px 30px -14px rgba(125,25,62,.8);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 16px;scale:.9;transition:opacity .4s var(--ease),translate .5s var(--ease),scale .5s var(--ease),visibility 0s .5s,background .3s}
   .ao-topo.mostra{opacity:1;visibility:visible;translate:0 0;scale:1;transition-delay:0s}
   .ao-topo:hover{background:var(--vinho-escuro);translate:0 -3px}
   .ao-topo:hover .seta{translate:0 -2px}
@@ -581,14 +583,23 @@ const inicial = ['quarto', 'cozinha'];
   .trilha{stroke:color-mix(in srgb,var(--linho) 22%,transparent)}
   .progresso{stroke:var(--terra);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--lido,0));transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .15s linear}
   .seta{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .4s var(--ease)}
-  @media(max-width:860px){.ao-topo{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px;width:48px;height:48px}.ao-topo svg{width:48px;height:48px}}
+  @media(max-width:860px){.ao-topo svg{width:48px;height:48px}}
 
   .barra-zap{display:none}
   @media(max-width:860px){
-    /* botão flutuante: centralizado no topo da página; quando o "voltar ao topo" surge à direita, desliza para a esquerda */
-    .barra-zap{display:block;position:fixed;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:max-content;transition:left .7s var(--mola),translate .7s var(--mola)}
-    .ao-topo.mostra ~ .barra-zap{left:max(16px,env(safe-area-inset-left,0px));translate:0 0}
+    /* WhatsApp sempre no centro, voltar ao topo no canto direito, os dois na mesma linha */
+    .flutuantes{position:static}
+    .barra-zap{display:block;position:fixed;left:50%;translate:-50% 0;width:max-content;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20}
+    .ao-topo{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:21;width:48px;height:48px}
     .barra-zap :global(.btn){white-space:nowrap;min-height:48px;padding:10px 20px;border-radius:999px;box-shadow:0 0 0 2px var(--linho),0 12px 28px -10px rgba(43,42,40,.55)}
+    /* telas estreitas: botão central mais enxuto, para não encostar no voltar ao topo */
+    /* nunca invade o canto do voltar ao topo: largura máxima = tela menos 2 x (48 do botão + 16 de margem + 12 de folga) */
+    .barra-zap{max-width:calc(100vw - 152px)}
+    .barra-zap :global(.btn){max-width:100%;overflow:hidden;text-overflow:ellipsis}
+    @media(max-width:400px){.barra-zap :global(.btn){padding:10px 14px;gap:8px;font-size:clamp(12px,3.6vw,14px);letter-spacing:.01em}}
+    @media(max-width:350px){.barra-zap :global(.btn .ico){display:none}.barra-zap :global(.btn){padding:10px 12px}}
+    /* telas mínimas: centraliza no espaço livre à esquerda do voltar ao topo */
+    @media(max-width:310px){.barra-zap{left:calc((100vw - 76px) / 2);max-width:calc(100vw - 108px)}}
     :global(body){padding-bottom:80px}
     /* no celular a abertura segue o conteúdo, sem espaço vazio em cima */
     .abertura{min-height:0;justify-content:flex-start}
