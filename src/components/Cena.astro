@@ -1,0 +1,199 @@
+---
+// Pequenas cenas da casa, no mesmo traço da ilustração da abertura (CasaEmCorte), para os espaços
+// livres da página. Entram em sequência quando o bloco aparece na tela (o pai recebe .visivel do
+// script de index.astro) e depois têm um movimento contínuo e discreto.
+//   planta     folhas que brotam e balançam
+//   gaveta     gaveta vista de cima: abre e mostra meias enroladas e peças dobradas
+//   potes      prateleira de cozinha: potes que enchem e utensílios que balançam
+//   cabideiro  cabideiro de pé com chapéu, bolsa e lenço que balançam
+interface Props { tipo: 'planta' | 'gaveta' | 'potes' | 'cabideiro'; class?: string }
+const { tipo, class: classe = '' } = Astro.props;
+
+const folha = 'M0 0 C 16 -11, 40 -9, 56 0 C 40 9, 16 11, 0 0 Z';
+const folhas = [
+  { x: 120, y: 250, a: -150, c: 'var(--g1)' }, { x: 120, y: 236, a: -30, c: 'var(--g1)' },
+  { x: 118, y: 205, a: -160, c: 'var(--g6)' }, { x: 122, y: 192, a: -20, c: 'var(--g1)' },
+  { x: 118, y: 160, a: -140, c: 'var(--g1)' }, { x: 122, y: 146, a: -40, c: 'var(--g6)' },
+  { x: 119, y: 118, a: -120, c: 'var(--g1)' }, { x: 121, y: 104, a: -62, c: 'var(--g1)' },
+  { x: 120, y: 86, a: -92, c: 'var(--g6)' },
+];
+const titulos: Record<string, string> = {
+  planta: 'Desenho de uma planta alta em um vaso',
+  gaveta: 'Desenho de uma gaveta aberta e organizada com divisórias',
+  potes: 'Desenho de uma prateleira de cozinha com potes etiquetados e utensílios pendurados',
+  cabideiro: 'Desenho de um cabideiro com chapéu, bolsa e lenço',
+};
+const vb: Record<string, string> = { planta: '0 0 240 360', gaveta: '0 0 320 230', potes: '0 0 360 300', cabideiro: '0 0 240 380' };
+const d = (s: number) => `--d:${s}s`;
+---
+<svg class={`cena cena-${tipo} ${classe}`} viewBox={vb[tipo]} role="img" aria-label={titulos[tipo]}>
+  {tipo === 'planta' && (
+    <g>
+      <line x1="20" y1="344" x2="220" y2="344" class="t" />
+      <path class="f" d="M120 300 C 118 240, 122 150, 120 80" fill="none" />
+      {folhas.map((f, i) => (
+        <g transform={`translate(${f.x} ${f.y}) rotate(${f.a})`}>
+          <g class="e pop folha" style={`${d(0.25 + i * 0.09)};--b:${(i % 4) * -1.1}s`}>
+            <path d={folha} fill={f.c} class="f" />
+            <path d="M4 0 H48" class="f" fill="none" opacity=".55" />
+          </g>
+        </g>
+      ))}
+      <g class="e" style={d(0.05)}>
+        <path d="M84 290 H156 L148 344 H92 Z" fill="var(--wood)" class="f" />
+        <path d="M84 290 H156 L148 344 H92 Z" fill="url(#cena-trama)" />
+        <rect x="80" y="284" width="80" height="10" rx="2" fill="var(--paper)" class="f" />
+      </g>
+    </g>
+  )}
+
+  {tipo === 'gaveta' && (
+    <g>
+      <!-- móvel (tampo) e frente da gaveta -->
+      <rect x="10" y="8" width="300" height="20" fill="var(--room)" class="t" />
+      <g class="e abre" style={d(0.1)}>
+        <rect x="22" y="28" width="276" height="168" fill="var(--inside)" class="t" />
+        <path d="M22 84 H200 M200 28 V196 M110 84 V196" class="f" />
+        <!-- meias enroladas -->
+        {[0, 1, 2, 3, 4, 5].map((k) => (
+          <g class="e pop" style={d(0.6 + k * 0.06)}>
+            <circle cx={42 + k * 26} cy="56" r="11" fill={['var(--g3)', 'var(--g1)', 'var(--paper)', 'var(--g5)', 'var(--g3)', 'var(--g2)'][k]} class="f" />
+            <path d={`M${46 + k * 26} 56 a4 4 0 1 1 -4 -4`} class="f" fill="none" />
+          </g>
+        ))}
+        <!-- camisetas dobradas -->
+        {[0, 1, 2, 3].map((k) => (
+          <rect class="e f" style={d(0.8 + k * 0.07)} x="32" y={96 + k * 24} width="66" height="18" rx="3" fill={['var(--g2)', 'var(--g1)', 'var(--paper)', 'var(--g6)'][k]} />
+        ))}
+        {[0, 1, 2, 3].map((k) => (
+          <rect class="e f" style={d(0.9 + k * 0.07)} x="122" y={96 + k * 24} width="66" height="18" rx="3" fill={['var(--paper)', 'var(--g5)', 'var(--g2)', 'var(--g3)'][k]} />
+        ))}
+        <!-- caixinha etiquetada e cinto enrolado -->
+        <g class="e" style={d(1.1)}>
+          <rect x="212" y="40" width="74" height="90" rx="3" fill="var(--paper)" class="f" />
+          <rect x="230" y="78" width="38" height="11" rx="1.5" fill="var(--room)" class="f" />
+          <circle cx="249" cy="114" r="2.4" fill="var(--terra)" />
+        </g>
+        <g class="e pop" style={d(1.25)}>
+          <circle cx="249" cy="164" r="20" fill="none" class="f" />
+          <circle cx="249" cy="164" r="13" fill="none" class="f" />
+          <circle cx="249" cy="164" r="6" fill="var(--g5)" class="f" />
+        </g>
+        <!-- frente da gaveta -->
+        <rect x="14" y="196" width="292" height="26" fill="var(--room)" class="t" />
+        <line x1="138" y1="209" x2="182" y2="209" class="t grossa" />
+      </g>
+    </g>
+  )}
+
+  {tipo === 'potes' && (
+    <g>
+      <!-- prateleira de cima com potes -->
+      {[[24, 64, 'var(--g3)', 0.62], [94, 84, 'var(--g6)', 0.45], [174, 56, 'var(--g2)', 0.75], [236, 74, 'var(--g5)', 0.55]].map(([x, h, c, n], i) => (
+        <g class="e" style={d(0.15 + i * 0.1)}>
+          <rect class="enche" style={d(0.6 + i * 0.15)} x={(x as number) + 3} y={124 - (h as number) * (n as number)} width="50" height={(h as number) * (n as number) - 3} fill={c as string} />
+          <rect x={x as number} y={124 - (h as number)} width="56" height={h as number} rx="6" fill="none" class="f" />
+          <rect x={(x as number) - 2} y={124 - (h as number) - 10} width="60" height="11" rx="2" fill="var(--wood)" class="f" />
+          <rect x={(x as number) + 12} y={124 - (h as number) * 0.55} width="32" height="10" rx="1.5" fill="var(--paper)" class="f" />
+        </g>
+      ))}
+      <rect x="10" y="124" width="320" height="7" fill="var(--wood)" class="t" />
+      <path d="M40 131 l10 14 M300 131 l-10 14" class="f" />
+      <!-- prateleira de baixo: tigelas, tábua e plantinha -->
+      <g class="e" style={d(0.5)}>
+        <path d="M36 220 h70 a35 20 0 0 1 -70 0 z" fill="var(--paper)" class="f" />
+        <path d="M44 210 h54 a27 14 0 0 1 -54 0 z" fill="var(--g3)" class="f" />
+      </g>
+      <g class="e" style={d(0.6)}>
+        <rect x="140" y="168" width="44" height="74" rx="10" fill="var(--wood)" class="f" transform="rotate(-8 162 242)" />
+        <circle cx="160" cy="180" r="4" fill="var(--paper)" class="f" transform="rotate(-8 162 242)" />
+      </g>
+      <g class="e" style={d(0.7)}>
+        <path d="M232 214 h40 l-5 28 h-30 z" fill="var(--paper)" class="f" />
+        <g class="folha" style="--b:-1s"><path d="M252 214 c-4 -16 -16 -24 -26 -26 c10 -2 22 4 26 26 M252 214 c4 -18 14 -26 26 -28 c-8 6 -16 14 -26 28" fill="var(--g1)" class="f" /></g>
+      </g>
+      <rect x="10" y="242" width="320" height="7" fill="var(--wood)" class="t" />
+      <!-- barra com utensílios -->
+      <line x1="30" y1="270" x2="310" y2="270" class="t grossa" />
+      {[70, 120, 170, 220, 270].map((x, i) => (
+        <g class="e utensilio" style={`${d(0.9 + i * 0.08)};--b:${i * -0.7}s`}>
+          <path d={`M${x} 270 v6`} class="f" />
+          {i % 3 === 0 && <path d={`M${x} 276 v16 m-7 0 a7 9 0 1 0 14 0 a7 9 0 1 0 -14 0`} fill="var(--paper)" class="f" />}
+          {i % 3 === 1 && <path d={`M${x} 276 v14 m-8 0 h16 v12 h-16 z`} fill="var(--g2)" class="f" />}
+          {i % 3 === 2 && <path d={`M${x} 276 v8 m0 0 c-9 4 -9 18 0 22 c9 -4 9 -18 0 -22 m0 0 v22 m-4 -20 c-3 6 -3 14 0 18 m8 -18 c3 6 3 14 0 18`} fill="none" class="f" />}
+        </g>
+      ))}
+    </g>
+  )}
+
+  {tipo === 'cabideiro' && (
+    <g>
+      <line x1="20" y1="366" x2="220" y2="366" class="t" />
+      <g class="e" style={d(0.05)}>
+        <path d="M120 40 V352 M120 352 L84 366 M120 352 L156 366 M120 352 V366" class="t" />
+        <path d="M120 64 c-10 0 -22 -4 -28 -14 M120 64 c10 0 22 -4 28 -14 M120 92 c-12 0 -26 -2 -34 -12 M120 92 c12 0 26 -2 34 -12" class="f" fill="none" />
+        <circle cx="120" cy="38" r="5" fill="var(--wood)" class="f" />
+      </g>
+      <!-- chapéu -->
+      <g class="e desce" style={d(0.35)}>
+        <ellipse cx="120" cy="40" rx="40" ry="7" fill="var(--wood)" class="f" />
+        <path d="M98 40 C 98 18, 142 18, 142 40 Z" fill="var(--wood)" class="f" />
+        <path d="M99 34 H141" stroke="var(--g5)" stroke-width="4" />
+      </g>
+      <!-- bolsa no gancho da esquerda -->
+      <g class="e balanca" style={`${d(0.55)};--b:-1.5s`}>
+        <path d="M70 132 C 70 76, 106 76, 106 132" fill="none" class="t" />
+        <path d="M56 130 H120 L114 200 H62 Z" fill="var(--g5)" class="f" />
+        <path d="M60 148 H116" class="f" opacity=".5" />
+        <circle cx="88" cy="160" r="2.6" fill="var(--terra)" />
+      </g>
+      <!-- casaco no gancho de baixo -->
+      <g class="e balanca" style={`${d(0.85)};--b:-4.5s`}>
+        <path d="M154 82 C 160 86, 176 90, 184 104 L 192 250 H 150 L 146 104 Z" fill="var(--g1)" class="f" />
+        <path d="M168 104 V250" class="f" opacity=".5" />
+      </g>
+      <!-- lenço no gancho da direita -->
+      <g class="e balanca" style={`${d(0.7)};--b:-3s`}>
+        <path d="M150 50 C 162 56, 170 70, 168 92 L 166 230 C 166 238, 156 238, 156 230 L 158 96 C 158 76, 152 62, 146 56 Z" fill="var(--g3)" class="f" />
+        <path d="M156 232 v10 m4 -10 v12 m4 -12 v9" class="f" />
+      </g>
+    </g>
+  )}
+
+  <defs>
+    <pattern id="cena-trama" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 2 h8 M0 6 h8" stroke="var(--ink)" stroke-width="0.6" opacity=".25" />
+    </pattern>
+  </defs>
+</svg>
+
+<style>
+  .cena{
+    --room:#F4EFE8;--inside:#EAE3D8;--paper:#FBF9F5;--wood:#DCCBB3;
+    --g1:#7F9670;--g2:#DDD4C6;--g3:#F1C29D;--g5:#B0798C;--g6:#A8B89A;
+    display:block;width:100%;height:auto;overflow:visible;
+  }
+  .cena *{vector-effect:non-scaling-stroke}
+  .t{stroke:var(--ink);stroke-width:1.4}
+  .f{stroke:var(--ink);stroke-width:1}
+  .grossa{stroke-width:2;stroke-linecap:round}
+  line,path:not([fill]){fill:none}
+
+  /* entrada: quando o bloco pai recebe .visivel (sem JavaScript, já aparece) */
+  .e{transform-box:fill-box}
+  :global(.js) .e{opacity:0;translate:0 12px;transition:opacity .8s cubic-bezier(.22,.61,.36,1) var(--d,0s),translate .8s cubic-bezier(.22,.61,.36,1) var(--d,0s),scale .8s cubic-bezier(.22,.61,.36,1) var(--d,0s)}
+  :global(.js) .e.pop{translate:0 0;scale:.3;transform-origin:center}
+  :global(.js) .e.folha{transform-origin:0% 50%}
+  :global(.js) .e.desce{translate:0 -40px}
+  :global(.js) .e.abre{translate:0 -70px}
+  /* estado final repetido com as mesmas classes para vencer as regras de estado inicial acima */
+  :global(.visivel) .e,:global(.visivel) .e.pop,:global(.visivel) .e.desce,:global(.visivel) .e.abre,:global(.visivel) .e.folha{opacity:1;translate:0 0;scale:1}
+  :global(.js) .enche{transform-box:fill-box;transform-origin:50% 100%;scale:1 0;transition:scale 1.4s cubic-bezier(.22,.61,.36,1) var(--d,0s)}
+  :global(.visivel) .enche{scale:1 1}
+
+  /* movimento contínuo */
+  .folha{transform-box:fill-box;transform-origin:0% 50%;animation:balanca-folha 5s ease-in-out infinite alternate;animation-delay:var(--b,0s)}
+  @keyframes balanca-folha{from{rotate:-4deg}to{rotate:4deg}}
+  .utensilio,.balanca{transform-box:fill-box;transform-origin:50% 0;animation:pendula 4.5s ease-in-out infinite alternate;animation-delay:var(--b,0s)}
+  @keyframes pendula{from{rotate:-3deg}to{rotate:3deg}}
+</style>

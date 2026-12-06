@@ -1,7 +1,8 @@
 /* VOICE  calmo e editorial, como uma revista de casa intimista: pouco tom, muito respiro, detalhe fino
    IDEA   o corte de arquitetura de uma casa (a "casa em corte"), com o telhado do logotipo por cima
-   PICTURE a casa em corte organizada: closet, cozinha e estante sob o telhado, com a luz Terracota acesa
-   COLOUR fundo Branco Linho, tinta Grafite, Areia em faixas, Sálvia de apoio, Terracota só no acento
+   PICTURE parede organizada em traço fino: armário aberto, luminária com a luz Laranja acesa, estante
+   COLOUR fundo Branco Linho, tinta Grafite, Areia em faixas; Verde nas ações, Laranja só no acento, Vinho nos rótulos e links
+          (paleta de 06/12/2026: verde #426B2B, laranja #D96A16, vinho #7D193E)
    TYPE   Cormorant Garamond (títulos) + DM Sans (texto e interface)
    LAYOUT título e chamada no alto à esquerda, a casa em corte de ponta a ponta logo abaixo; no celular, empilha */
 
@@ -14,15 +15,21 @@
 
 :root{
   color-scheme:light;
-  --linho:#FAF8F5;--areia:#EFEAE2;--grafite:#2B2A28;--salvia:#6E7F73;--terracota:#C68B6B;
+  --linho:#FAF8F5;--areia:#EFEAE2;--grafite:#2B2A28;
+  --verde:#426B2B;--verde-escuro:#355622;--laranja:#D96A16;--laranja-texto:#A9520D;--vinho:#7D193E;
   --bg:#FAF8F5;
   --bg2:#EFEAE2;
   --ink:#2B2A28;
   --ink2:#5D5A55;
   --line:#D9D2C6;
-  --sage:#6E7F73;
-  --sage-ink:#56655A;
-  --terra:#C68B6B;
+  --vinho-escuro:#5E1230;
+  --sage:var(--vinho);        /* cor primária: ações, bordas ativas (nome antigo mantido) */
+  --sage-ink:var(--vinho);    /* primária em texto (9,5:1 sobre Linho) */
+  --terra:var(--laranja);     /* só acento: ponto, luz, marcadores, foco. Nunca texto pequeno */
+  --wine:var(--vinho);        /* rótulos, links, detalhes de destaque (9,5:1) */
+  /* tintas claras da paleta, para fundos e cartões */
+  --verde-claro:#E4EBDD;--laranja-claro:#F8E8DA;--vinho-claro:#F4E4E9;
+  --ease:cubic-bezier(.22,.61,.36,1);
   --card:#FFFFFF;
   --btn-ink:#FAF8F5;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
@@ -31,7 +38,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}[data-revela]{opacity:1!important;transform:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%}
 a{color:inherit}
@@ -46,11 +53,15 @@ p{margin:0}
 .lead{font-size:18px;color:var(--ink2);max-width:62ch}
 .intro{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,44px);max-width:720px}
 .ico{width:var(--s,32px);height:var(--s,32px);flex:none;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:var(--r);font:500 16px/1.2 var(--sans);text-decoration:none;border:1px solid transparent;transition:background .2s,border-color .2s}
-.btn.primary{background:var(--salvia);color:var(--btn-ink)}
-.btn.primary:hover{background:#5d6d62}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:var(--r);font:500 16px/1.2 var(--sans);text-decoration:none;border:1px solid transparent;transition:background .3s var(--ease),border-color .3s,color .3s,transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px)}
+/* brilho que atravessa o botão no hover */
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+.btn.primary{background:var(--vinho);color:var(--btn-ink);box-shadow:0 10px 24px -14px rgba(125,25,62,.8)}
+.btn.primary:hover{background:var(--vinho-escuro);box-shadow:0 14px 28px -14px rgba(125,25,62,.9)}
 .btn.ghost{border-color:var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--sage)}
+.btn.ghost:hover{border-color:var(--wine);color:var(--wine)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 .btn .ico{--s:22px;color:currentColor}
 .preco{font-family:var(--serif);font-weight:600;font-size:30px;white-space:nowrap;color:var(--ink)}
@@ -59,3 +70,14 @@ p{margin:0}
 .lista-preco{list-style:none;margin:0;padding:0}
 .lista-preco li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
 .lista-preco li span:last-child{white-space:nowrap;font-weight:500}
+
+/* Aparecer ao rolar: o script em index.astro marca [data-revela] com .visivel.
+   --atraso escalona elementos irmãos. Sem JavaScript, tudo aparece normalmente. */
+.js [data-revela]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--atraso,0s)}
+.js [data-revela="esquerda"]{transform:translateX(-30px)}
+.js [data-revela="direita"]{transform:translateX(30px)}
+.js [data-revela="zoom"]{transform:scale(.94)}
+.js [data-revela].visivel{opacity:1;transform:none}
+/* rótulo pequeno, em caixa alta, com um traço laranja antes */
+.rotulo{display:inline-flex;align-items:center;gap:12px;font:600 13px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.rotulo::before{content:"";width:28px;height:1.5px;background:var(--terra)}

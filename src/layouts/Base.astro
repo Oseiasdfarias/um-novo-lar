@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 interface Props { titulo?: string; descricao?: string }
 const {
   titulo = 'Um novo lar | Personal Organizer em São Paulo',
-  descricao = 'Personal organizer em São Paulo. Organização de cômodos conforme a sua rotina, com escopo e preço claros antes da visita, Guia de Rotina do Lar e check-in com data marcada.',
+  descricao = 'Personal organizer em São Paulo. Organização de cômodos conforme a sua rotina, com orçamento fechado antes da visita e Guia de Rotina do Lar com o mapeamento da sua casa.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(`${base}og.png`, Astro.site);
@@ -46,6 +46,8 @@ const jsonLd = {
   <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <!-- marca que há JavaScript: só então os elementos começam escondidos para aparecer ao rolar -->
+  <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <slot />
