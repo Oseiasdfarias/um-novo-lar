@@ -1,10 +1,12 @@
 ---
-// Ícones da marca (marca/gerar_icones.py -> icones.json). Traço na cor do texto, ponto em Terracota.
+// Ícones da marca (marca/gerar_icones.py -> icones.json). Traço na cor do texto, ponto em Laranja.
 import dados from '../assets/marca/icones.json';
-interface Props { nome: keyof typeof dados.icones; tamanho?: number; class?: string; rotulo?: string }
+interface Props { nome: keyof typeof dados.icones | string; tamanho?: number; class?: string; rotulo?: string }
 const { nome, tamanho = 32, class: classe = '', rotulo } = Astro.props;
-const icone = dados.icones[nome];
-const corpo = icone.svg.replaceAll('{acento}', 'var(--terra)').replaceAll('fill="#2B2A28"', 'fill="currentColor"');
+const icone = (dados.icones as Record<string, { svg: string }>)[nome];
+// pathLength="1" em cada traço permite desenhá-lo por CSS (stroke-dashoffset de 1 a 0), em qualquer tamanho.
+const corpo = icone.svg.replaceAll('{acento}', 'var(--terra)').replaceAll('fill="#2B2A28"', 'fill="currentColor"')
+  .replaceAll('<path ', '<path pathLength="1" ');
 ---
 <svg class={`ico ${classe}`} style={`--s:${tamanho}px`} viewBox="0 0 48 48" fill="none" stroke="currentColor"
   stroke-width={dados.traco} stroke-linecap="round" stroke-linejoin="round"

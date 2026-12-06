@@ -30,11 +30,12 @@
   /* tintas claras da paleta, para fundos e cartões */
   --verde-claro:#E4EBDD;--laranja-claro:#F8E8DA;--vinho-claro:#F4E4E9;
   --ease:cubic-bezier(.22,.61,.36,1);
+  --mola:cubic-bezier(.34,1.56,.64,1);   /* leve passada do ponto, para movimentos com vida */
   --card:#FFFFFF;
   --btn-ink:#FAF8F5;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --r:6px;
+  --r:2px;              /* cantos quase retos: linguagem de arquitetura */
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -42,18 +43,25 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,6vw,64px)}
 h2{font-size:clamp(32px,4.2vw,46px)}
 h3{font-size:24px;font-weight:600}
 p{margin:0}
 .wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,16px)}
-.band{padding-block:clamp(48px,7vw,96px)}
+/* monitores grandes (1600 px ou mais): conteúdo mais largo e letras um pouco maiores */
+@media(min-width:1600px){
+  body{font-size:17px}
+  .wrap{max-width:1440px}
+  .lead{font-size:19px}
+  h2{font-size:clamp(46px,3vw,54px)}
+}
+.band{padding-block:clamp(56px,min(9vw,15svh),128px)}   /* respiro acompanha largura e altura da tela */
 .band.alt{background:var(--bg2)}
-.lead{font-size:18px;color:var(--ink2);max-width:62ch}
-.intro{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,44px);max-width:720px}
+.lead{font-size:18px;line-height:1.7;color:var(--ink2);max-width:60ch}
+.intro{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,60px);max-width:720px}
 .ico{width:var(--s,32px);height:var(--s,32px);flex:none;color:var(--ink)}
-.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:var(--r);font:500 16px/1.2 var(--sans);text-decoration:none;border:1px solid transparent;transition:background .3s var(--ease),border-color .3s,color .3s,transform .3s var(--ease),box-shadow .3s}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 26px;border-radius:var(--r);font:500 15px/1.2 var(--sans);letter-spacing:.04em;text-decoration:none;border:1px solid transparent;transition:background .3s var(--ease),border-color .3s,color .3s,transform .3s var(--ease),box-shadow .3s}
 .btn:hover{transform:translateY(-2px)}
 /* brilho que atravessa o botão no hover */
 .btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
@@ -73,11 +81,38 @@ p{margin:0}
 
 /* Aparecer ao rolar: o script em index.astro marca [data-revela] com .visivel.
    --atraso escalona elementos irmãos. Sem JavaScript, tudo aparece normalmente. */
-.js [data-revela]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--atraso,0s)}
-.js [data-revela="esquerda"]{transform:translateX(-30px)}
-.js [data-revela="direita"]{transform:translateX(30px)}
-.js [data-revela="zoom"]{transform:scale(.94)}
-.js [data-revela].visivel{opacity:1;transform:none}
+.js [data-revela]{opacity:0;transform:translateY(44px);filter:blur(6px);transition:opacity .8s var(--ease),transform 1.1s cubic-bezier(.16,1,.3,1),filter .8s var(--ease);transition-delay:var(--atraso,0s)}
+.js [data-revela="esquerda"]{transform:translateX(-56px)}
+.js [data-revela="direita"]{transform:translateX(56px)}
+.js [data-revela="zoom"]{transform:scale(.86) rotate(-3deg)}
+.js [data-revela].visivel{opacity:1;transform:none;filter:none}
+
+/* ícones que se desenham: o traço corre e o ponto laranja aparece no fim */
+.js [data-revela] .ico path,.js .entra .ico path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease) calc(var(--atraso,0s) + .25s)}
+.js [data-revela] .ico circle,.js .entra .ico circle{scale:0;transform-box:fill-box;transform-origin:center;transition:scale .6s var(--mola) calc(var(--atraso,0s) + 1s)}
+.js [data-revela].visivel .ico path,.js body.carregou .entra .ico path{stroke-dashoffset:0}
+.js [data-revela].visivel .ico circle,.js body.carregou .entra .ico circle{scale:1}
+/* ícones dentro de botões: pequeno salto no hover */
+.btn .ico{transition:rotate .5s var(--mola),scale .5s var(--mola)}
+.btn:hover .ico{rotate:-10deg;scale:1.15}
 /* rótulo pequeno, em caixa alta, com um traço laranja antes */
-.rotulo{display:inline-flex;align-items:center;gap:12px;font:600 13px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
-.rotulo::before{content:"";width:28px;height:1.5px;background:var(--terra)}
+.rotulo{display:inline-flex;align-items:center;gap:14px;font:500 12px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--wine)}
+/* antes do rótulo, uma cota de desenho técnico: linha fina com dois traços de chamada nas pontas */
+.rotulo::before{content:"";width:36px;height:9px;flex:none;background:
+  linear-gradient(var(--terra),var(--terra)) center/100% 1px no-repeat,
+  linear-gradient(var(--terra),var(--terra)) left center/1px 100% no-repeat,
+  linear-gradient(var(--terra),var(--terra)) right center/1px 100% no-repeat}
+/* seções numeradas em algarismos romanos, como pranchas de um projeto */
+main{counter-reset:secao}
+.rotulo:not(.selo){counter-increment:secao}
+.rotulo:not(.selo)::after{content:counter(secao,upper-roman);order:-1;font:500 17px/1 var(--serif);letter-spacing:.08em;min-width:1.6em}
+/* moldura de arco: contorno fino atrás das cenas desenhadas */
+.arco{position:relative;isolation:isolate}
+.arco::before{content:"";position:absolute;z-index:-1;inset:-6% 6% 0;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-bottom:0;border-radius:999px 999px 0 0}
+.arco::after{content:"";position:absolute;z-index:-1;inset:calc(-6% + 10px) calc(6% + 10px) 0;border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);border-bottom:0;border-radius:999px 999px 0 0}
+/* marcas de canto, como num desenho que vai para a prancha */
+.cantos{position:relative}
+.cantos::before,.cantos::after{content:"";position:absolute;width:18px;height:18px;border:0 solid var(--terra);transition:width .6s var(--ease),height .6s var(--ease)}
+.cantos::before{top:-1px;left:-1px;border-top-width:1px;border-left-width:1px}
+.cantos::after{bottom:-1px;right:-1px;border-bottom-width:1px;border-right-width:1px}
+.cantos:hover::before,.cantos:hover::after{width:34px;height:34px}

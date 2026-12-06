@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import Icone from './Icone.astro';
 import { contato } from '../data/config';
 const ano = new Date().getFullYear();
 ---
@@ -9,13 +10,13 @@ const ano = new Date().getFullYear();
       <div class="logo-r"><Logo variante="completo" /></div>
       <p class="small">Personal organizer em São Paulo. Organização de cômodos conforme a sua rotina.</p>
     </div>
-    <div>
+    <div class="contato">
       <h3>Contato</h3>
       <ul>
-        <li>WhatsApp: {contato.whatsappExibicao || <span class="falta">número a definir</span>}</li>
-        <li>Instagram: {contato.instagram ? <a href={`https://instagram.com/${contato.instagram}`}>@{contato.instagram}</a> : <span class="falta">a definir</span>}</li>
+        <li><Icone nome="conversa" tamanho={20} />WhatsApp: {contato.whatsappExibicao || <span class="falta">número a definir</span>}</li>
+        <li><Icone nome="camera" tamanho={20} />Instagram: {contato.instagram ? <a href={`https://instagram.com/${contato.instagram}`}>@{contato.instagram}</a> : <span class="falta">a definir</span>}</li>
         {contato.email && <li>E-mail: <a href={`mailto:${contato.email}`}>{contato.email}</a></li>}
-        <li>São Paulo, SP · atendimento presencial</li>
+        <li><Icone nome="local" tamanho={20} />São Paulo, SP · atendimento presencial</li>
       </ul>
     </div>
     <div>
@@ -39,6 +40,8 @@ const ano = new Date().getFullYear();
   ul a{text-decoration:none}
   ul a:hover{text-decoration:underline;color:var(--wine)}
   .falta{font-style:italic}
+  .contato li{display:flex;gap:10px;align-items:flex-start}
+  .contato :global(.ico){color:var(--wine);flex:none;margin-top:1px}
   .base{border-top:1px solid var(--line);margin-top:48px;padding-block:20px}
   @media(max-width:760px){.grade{grid-template-columns:minmax(0,1fr)}}
 </style>
